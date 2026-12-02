@@ -52,15 +52,15 @@ graph TD
     start --> xv6
     start --> project
     start --> vtsh
-    vtsh --> vtpc
-    vtsh --> vtkm
-    vtpc --> vtfs
-    vtpc --> fuse
-    vtsh --> corosched
-    vtpc --> corohttp
+    start --> vtpc
+    start --> vtkm
+    start --> vtfs
+    start --> fuse
+    start --> corosched
+    start --> bpf_xdp
+
     corosched --> corohttp
     corohttp --> coromutex
-    vtsh --> bpf_xdp
 
     classDef free fill:#eceff1,stroke:#607d8b,stroke-width:2px,color:#37474f
     classDef easy fill:#c8e6c9,stroke:#388e3c,stroke-width:2px,color:#1b5e20
