@@ -41,6 +41,7 @@ graph TD
         corosched["<a href='https://github.com/secs-dev/os-course/blob/main/lab/corosched/README.md' style='color:black;'>CoroSched</a>"]
         corohttp["<a href='https://github.com/secs-dev/os-course/blob/main/lab/corohttp/README.md' style='color:black;'>CoroHTTP</a>"]
         coromutex["<a href='https://github.com/secs-dev/os-course/blob/main/lab/coromutex/README.md' style='color:black;'>CoroMutex</a>"]
+        corofuture["<a href='https://github.com/secs-dev/os-course/blob/main/lab/corofuture/README.md' style='color:black;'>CoroFuture</a>"]
     end
 
     subgraph linux ["Linux"]
@@ -61,6 +62,7 @@ graph TD
 
     corosched --> corohttp
     corohttp --> coromutex
+    corohttp --> corofuture
 
     classDef free fill:#eceff1,stroke:#607d8b,stroke-width:2px,color:#37474f
     classDef easy fill:#c8e6c9,stroke:#388e3c,stroke-width:2px,color:#1b5e20
@@ -77,5 +79,6 @@ graph TD
     class corosched medium
     class corohttp medium
     class coromutex hard
+    class corofuture hard
     class bpf_xdp medium
 ```
