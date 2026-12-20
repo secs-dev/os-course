@@ -30,7 +30,6 @@ class BaseShellTest(TestCase):
         expected_status: Optional[int] = 0,
         expect_diagnostic: bool = False,
     ):
-        """Check status and output. A status of None accepts any nonzero code."""
         status, stdout, stderr = self.shell.execute(cmd)
 
         if expected_status is None:
