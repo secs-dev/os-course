@@ -33,7 +33,7 @@ class BaseShellTest(TestCase):
         status, stdout, stderr = self.shell.execute(cmd)
 
         if expected_status is None:
-            self.assertNotEqual(status, 0)
+            self.assertGreater(status, 0)
         else:
             self.assertEqual(status, expected_status)
         if expected is not None:
