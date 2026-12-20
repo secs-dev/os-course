@@ -34,7 +34,11 @@ class TestShellBasics(BaseShellTest):
     def test_nested_shells(self):
         self.execute("./shell\necho hi\n./shell\necho hello", "hi\nhello")
 
-    def test_invalid_paths(self):
-        self.execute("cat /sys/proc/foo/bar", "")
-        self.execute("foobar", "Command not found")
+    def test_missing_input_file(self):
+        self.execute("cat /sys/proc/foo/bar", "", expected_status=None,
+                     expect_diagnostic=True)
+
+    def test_command_not_found(self):
+        self.execute("vtsh_test_command_does_not_exist", "", expected_status=127,
+                     expect_diagnostic=True)
 

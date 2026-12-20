@@ -14,5 +14,5 @@ class Shell:
             encoding="utf8",
         )
 
-        stdout, _ = shell.communicate(cmd + "\n", timeout=2)
-        return shell.returncode, stdout.replace("vtsh> ", "").strip()
+        stdout, stderr = shell.communicate(cmd + "\n", timeout=2)
+        return shell.returncode, stdout.replace("vtsh> ", "").strip(), stderr

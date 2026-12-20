@@ -22,9 +22,21 @@ class BaseShellTest(TestCase):
     def add_test_file(self, filename: str):
         self.test_files.add(filename)
 
-    def execute(self, cmd: str, expected: Optional[str] = None):
-        status, stdout = self.shell.execute(cmd)
+    def execute(
+        self,
+        cmd: str,
+        expected: Optional[str] = None,
+        *,
+        expected_status: Optional[int] = 0,
+        expect_diagnostic: bool = False,
+    ):
+        status, stdout, stderr = self.shell.execute(cmd)
 
-        self.assertEqual(status, 0)
+        if expected_status is None:
+            self.assertGreater(status, 0)
+        else:
+            self.assertEqual(status, expected_status)
         if expected is not None:
             self.assertEqual(stdout, expected)
+        if expect_diagnostic:
+            self.assertTrue(stderr.strip(), "expected a diagnostic on stderr")

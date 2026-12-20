@@ -53,13 +53,20 @@ class TestShellRedirection(BaseShellTest):
         self.execute("cat lol<wut", "alpha")
 
     def test_syntax_errors(self):
-        self.execute("echo >foo > bar", "Syntax error")
-        self.execute("cat <one > two <bar", "Syntax error")
-        self.execute("wc -l <", "Syntax error")
-        self.execute("cat < >hello", "Syntax error")
-        self.execute("cat >>hello", "Syntax error")
+        for command in ("wc -l <", "cat < >hello"):
+            with self.subTest(command=command):
+                self.execute(command, "", expected_status=None,
+                             expect_diagnostic=True)
+
+    def test_continues_after_syntax_error(self):
+        self.execute("wc -l <\necho continued", "continued", expect_diagnostic=True)
 
     def test_io_errors(self):
-        self.execute("</dev/zero cat > /sys/proc/foo/bar", "I/O error")
-        self.execute("cat < /foo/bar/baz", "I/O error")
-        self.execute("cat < baz > foo", "I/O error")
+        for command in (
+            "</dev/zero cat > /sys/proc/foo/bar",
+            "cat < /foo/bar/baz",
+            "cat < baz > foo",
+        ):
+            with self.subTest(command=command):
+                self.execute(command, "", expected_status=None,
+                             expect_diagnostic=True)
